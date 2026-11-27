@@ -1,19 +1,23 @@
 import Ball from './Ball.jsx'
-import SectionLabel from './SectionLabel.jsx'
 import { contact } from '../data.js'
 
 export default function Contact() {
   return (
     <section className="contact" id="contacto">
+      <span className="contact__light" aria-hidden="true" />
       <div className="container">
-        <SectionLabel num="05">Contacto</SectionLabel>
+        <p className="contact__label">05 — Contacto</p>
 
-        <h2 className="display contact__title reveal">
-          Nos vemos
-          <br />
-          en la cancha<span className="accent">.</span>
-          <Ball className="contact__ball" />
-        </h2>
+        <div className="contact__head">
+          <h2 className="display contact__title reveal">
+            Nos vemos
+            <br />
+            en la cancha.
+          </h2>
+          <span className="contact__roll" aria-hidden="true">
+            <Ball className="contact__ball" />
+          </span>
+        </div>
 
         <p className="contact__lead reveal">Si sos de un club y te interesa mi juego, escribime.</p>
 
@@ -28,14 +32,19 @@ export default function Contact() {
             target="_blank"
             rel="noreferrer"
           >
-            <span className="contact__kicker">Instagram</span>
-            @{contact.instagram} ↗
+            <span className="contact__kicker">Instagram</span>@{contact.instagram} ↗
           </a>
           <a className="contact__link" href={contact.whatsappLink} target="_blank" rel="noreferrer">
             <span className="contact__kicker">WhatsApp</span>
             {contact.whatsapp} ↗
           </a>
         </div>
+
+        <footer className="footer">
+          <span>© 2026 Fede Hanono</span>
+          <span>Argentina</span>
+          <a href="#top">Volver arriba ↑</a>
+        </footer>
       </div>
     </section>
   )

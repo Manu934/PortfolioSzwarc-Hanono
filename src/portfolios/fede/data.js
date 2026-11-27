@@ -32,9 +32,12 @@ export const timeline = [
   { kicker: 'Hace 4 años', title: 'Mi hermano', text: 'Empecé a jugar por él. Ahí arrancó todo.' },
   { kicker: 'Primer torneo', title: 'Final en 7ª', text: 'Mi primer torneo y llegué a la final.' },
   { kicker: 'Hoy · 17 años', title: 'Dos veces por semana', text: 'Juego todas las semanas, sin cortar.', current: true },
-  { kicker: 'La meta', title: 'Primera', text: 'Llegar a la máxima categoría.' },
+  { kicker: 'La meta', title: 'Primera', text: 'Llegar a la máxima categoría.', goal: true },
   { kicker: 'El sueño', title: 'Mundial', text: 'Vestir la celeste y blanca y representar a Argentina.', dream: true },
 ]
 
-// Fondo CSS para una foto de public/images, respetando la base del sitio
-export const photo = (name) => ({ '--img': `url(${import.meta.env.BASE_URL}images/${name})` })
+// Fondo CSS para una foto de public/images. La URL se hace absoluta porque una ruta
+// relativa dentro de una variable CSS se resolvería contra la carpeta del .css (assets/).
+export const photo = (name) => ({
+  '--img': `url(${new URL(`${import.meta.env.BASE_URL}images/${name}`, document.baseURI).href})`,
+})
