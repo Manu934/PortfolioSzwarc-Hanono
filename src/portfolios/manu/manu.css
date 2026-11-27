@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
   --m-navy: #0f1530;
@@ -46,6 +46,10 @@ body {
 :where(.manu) a {
   color: inherit;
   text-decoration: none;
+}
+
+:where(.manu) em {
+  font-style: normal;
 }
 
 :where(.manu) :where(h1, h2, h3, p, dl, dd, ol, blockquote) {
@@ -283,8 +287,8 @@ body {
   color: rgba(255, 255, 255, 0.9);
 }
 .m-hero__lead em {
-  font-family: var(--m-serif);
-  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--m-white);
 }
 .m-hero__actions {
   display: flex;
@@ -594,10 +598,6 @@ body {
   letter-spacing: -0.04em;
 }
 .m-title em {
-  font-family: var(--m-serif);
-  font-size: 1.08em;
-  font-weight: 400;
-  letter-spacing: -0.02em;
   color: var(--m-blue);
 }
 .m-title--light em {
@@ -856,9 +856,6 @@ body {
 }
 .m-path__step.is-goal .m-path__title {
   font-size: clamp(36px, 3.4vw, 48px);
-  font-family: var(--m-serif);
-  font-style: italic;
-  font-weight: 400;
   color: var(--m-mint);
 }
 .m-path__text {
